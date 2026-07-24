@@ -173,34 +173,39 @@
 
       <div class="room-layout">
         <section class="battle-column">
+          <!-- Compact Boss Strip -->
           <div class="battle-card glass-card">
-            <div class="battle-topline">
-              <div>
-                <span id="gameStatusPill" class="game-status lobby">Đang chờ</span>
-                <h3 id="bossNameDisplay">Rồng Lửa</h3>
+            <div class="boss-strip">
+              <div class="boss-strip-visual" id="bossStage">
+                <div class="boss-glow"></div>
+                <img id="bossImage" src="assets/boss-dragon.svg" alt="Boss" />
+                <div id="damageFloatLayer" class="damage-float-layer" aria-live="polite"></div>
               </div>
-              <div class="game-timer">
-                <span id="gameTimerDisplay">10:00</span>
-              </div>
-              <div class="damage-summary">
-                <span>Tổng sát thương</span>
-                <strong id="totalDamageDisplay">0</strong>
-              </div>
-            </div>
-
-            <div class="boss-stage" id="bossStage">
-              <div class="boss-glow"></div>
-              <img id="bossImage" src="assets/boss-dragon.svg" alt="Boss" />
-              <div id="damageFloatLayer" class="damage-float-layer" aria-live="polite"></div>
-            </div>
-
-            <div class="hp-panel">
-              <div class="hp-label-row">
-                <span>❤️ BOSS HP</span>
-                <strong><span id="bossHpCurrent">1000</span> / <span id="bossHpMax">1000</span></strong>
-              </div>
-              <div class="hp-track" role="progressbar" aria-label="Máu boss" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-                <div id="bossHpBar" class="hp-fill"></div>
+              <div class="boss-strip-info">
+                <div class="boss-strip-header">
+                  <div class="boss-strip-name">
+                    <span id="gameStatusPill" class="game-status lobby">Đang chờ</span>
+                    <h3 id="bossNameDisplay">Rồng Lửa</h3>
+                  </div>
+                  <div class="boss-strip-meta">
+                    <div class="game-timer">
+                      <span id="gameTimerDisplay">10:00</span>
+                    </div>
+                    <div class="damage-summary">
+                      <span>Tổng DMG</span>
+                      <strong id="totalDamageDisplay">0</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="hp-panel">
+                  <div class="hp-label-row">
+                    <span>❤️ HP</span>
+                    <strong><span id="bossHpCurrent">1000</span> / <span id="bossHpMax">1000</span></strong>
+                  </div>
+                  <div class="hp-track" role="progressbar" aria-label="Máu boss" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                    <div id="bossHpBar" class="hp-fill"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -240,7 +245,7 @@
           <!-- Student quiz -->
           <div id="studentGamePanel" class="student-game-panel glass-card hidden">
             <div class="student-stats-row">
-              <div><span>Sát thương của em</span><strong id="myDamageDisplay">0</strong></div>
+              <div><span>Sát thương</span><strong id="myDamageDisplay">0</strong></div>
               <div><span>Combo</span><strong id="myComboDisplay">x0</strong></div>
               <div><span>Hạng</span><strong id="myRankDisplay">—</strong></div>
             </div>

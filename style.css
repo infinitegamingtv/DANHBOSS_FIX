@@ -602,8 +602,86 @@ select:focus {
 }
 
 .battle-card {
-  padding: clamp(20px, 4vw, 34px);
+  padding: clamp(14px, 3vw, 22px);
   overflow: hidden;
+}
+
+/* ---- COMPACT BOSS STRIP (horizontal layout) ---- */
+.boss-strip {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.boss-strip-visual {
+  width: 150px;
+  min-height: 140px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 70%, rgba(255, 205, 99, 0.75), transparent 40%),
+    linear-gradient(180deg, #e8e5ff 0%, #f9f7ff 60%, #f6ddb1 61%, #dcae69 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+.boss-strip-visual .boss-glow {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  position: absolute;
+  background: radial-gradient(circle, rgba(255, 224, 138, 0.85), rgba(255, 176, 32, 0.08) 58%, transparent 72%);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.boss-strip-visual #bossImage {
+  width: 85%;
+  max-height: 120px;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 10px 12px rgba(78, 53, 39, 0.2));
+  animation: bossFloat 2.8s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+.boss-strip-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.boss-strip-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.boss-strip-name {
+  min-width: 0;
+}
+
+.boss-strip-name h3 {
+  margin: 4px 0 0;
+  font-family: "Baloo 2", cursive;
+  font-size: 24px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boss-strip-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .battle-topline,
@@ -616,13 +694,9 @@ select:focus {
   gap: 16px;
 }
 
-.battle-topline h3 {
-  margin-top: 8px;
-  font-size: 32px;
-}
-
 .game-status {
-  padding: 7px 11px;
+  padding: 5px 10px;
+  font-size: 11px;
 }
 
 .game-status.lobby {
@@ -646,10 +720,10 @@ select:focus {
 }
 
 .damage-summary {
-  padding: 9px 13px;
-  border-radius: 13px;
+  padding: 6px 10px;
+  border-radius: 10px;
   background: #f2f0ff;
-  text-align: right;
+  text-align: center;
 }
 
 .damage-summary span,
@@ -659,7 +733,7 @@ select:focus {
 
 .damage-summary span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -667,48 +741,26 @@ select:focus {
 .damage-summary strong {
   color: var(--primary);
   font-family: "Baloo 2", cursive;
-  font-size: 24px;
+  font-size: 20px;
   line-height: 1;
 }
 
+/* Boss stage (kept for the old ID references but now inside strip) */
 .boss-stage {
-  min-height: 330px;
-  margin: 18px 0;
+  min-height: 140px;
   display: grid;
   place-items: center;
-  border-radius: 24px;
+  border-radius: 18px;
   background:
-    radial-gradient(circle at 50% 70%, rgba(255, 205, 99, 0.75), transparent 24%),
-    linear-gradient(180deg, #e8e5ff 0%, #f9f7ff 68%, #f6ddb1 69%, #dcae69 100%);
+    radial-gradient(circle at 50% 70%, rgba(255, 205, 99, 0.75), transparent 40%),
+    linear-gradient(180deg, #e8e5ff 0%, #f9f7ff 60%, #f6ddb1 61%, #dcae69 100%);
   overflow: hidden;
   position: relative;
 }
 
-.boss-stage::before,
-.boss-stage::after {
-  position: absolute;
-  content: "";
-  background: rgba(255, 255, 255, 0.45);
-  border-radius: 999px;
-}
-
-.boss-stage::before {
-  width: 130px;
-  height: 32px;
-  left: 8%;
-  top: 13%;
-}
-
-.boss-stage::after {
-  width: 90px;
-  height: 24px;
-  right: 10%;
-  top: 24%;
-}
-
 .boss-glow {
-  width: 270px;
-  height: 270px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   position: absolute;
   background: radial-gradient(circle, rgba(255, 224, 138, 0.85), rgba(255, 176, 32, 0.08) 58%, transparent 72%);
@@ -721,11 +773,11 @@ select:focus {
 }
 
 #bossImage {
-  width: min(310px, 70%);
-  max-height: 290px;
+  width: 85%;
+  max-height: 120px;
   object-fit: contain;
   z-index: 2;
-  filter: drop-shadow(0 20px 18px rgba(78, 53, 39, 0.2));
+  filter: drop-shadow(0 10px 12px rgba(78, 53, 39, 0.2));
   animation: bossFloat 2.8s ease-in-out infinite;
   transform-origin: 50% 80%;
 }
@@ -739,16 +791,16 @@ select:focus {
 }
 
 @keyframes bossHit {
-  0% { transform: translateX(0) rotate(0); filter: drop-shadow(0 20px 18px rgba(78, 53, 39, 0.2)); }
-  20% { transform: translateX(-14px) rotate(-4deg); filter: brightness(1.7) saturate(1.5); }
-  45% { transform: translateX(12px) rotate(4deg); }
-  70% { transform: translateX(-6px) rotate(-2deg); }
+  0% { transform: translateX(0) rotate(0); filter: drop-shadow(0 10px 12px rgba(78, 53, 39, 0.2)); }
+  20% { transform: translateX(-8px) rotate(-4deg); filter: brightness(1.7) saturate(1.5); }
+  45% { transform: translateX(6px) rotate(4deg); }
+  70% { transform: translateX(-4px) rotate(-2deg); }
   100% { transform: translateX(0) rotate(0); }
 }
 
 @keyframes bossDefeated {
   0% { transform: translateY(0) rotate(0); }
-  100% { transform: translateY(38px) rotate(9deg) scale(0.9); filter: grayscale(0.65) brightness(0.8); }
+  100% { transform: translateY(20px) rotate(9deg) scale(0.8); filter: grayscale(0.65) brightness(0.8); }
 }
 
 .damage-float-layer {
@@ -758,48 +810,59 @@ select:focus {
   pointer-events: none;
 }
 
+.damage-float {
+  position: absolute;
+  top: 30%;
+  color: var(--danger);
+  font-family: "Baloo 2", cursive;
+  font-size: 28px;
+  font-weight: 800;
+  text-shadow: 0 2px 0 white, 0 5px 12px rgba(85, 31, 46, 0.24);
+  animation: damageFly 0.95s ease-out forwards;
+}
+
 .damage-number {
   position: absolute;
   left: 50%;
-  top: 42%;
+  top: 30%;
   color: var(--danger);
   font-family: "Baloo 2", cursive;
-  font-size: 34px;
+  font-size: 28px;
   font-weight: 800;
-  text-shadow: 0 3px 0 white, 0 7px 18px rgba(85, 31, 46, 0.24);
+  text-shadow: 0 2px 0 white, 0 5px 12px rgba(85, 31, 46, 0.24);
   animation: damageFly 0.95s ease-out forwards;
 }
 
 .damage-number.critical {
   color: #ff8c00;
-  font-size: 42px;
+  font-size: 34px;
 }
 
 @keyframes damageFly {
-  0% { opacity: 0; transform: translate(-50%, 12px) scale(0.7); }
+  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.7); }
   20% { opacity: 1; transform: translate(-50%, 0) scale(1.15); }
-  100% { opacity: 0; transform: translate(calc(-50% + 18px), -80px) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + 12px), -50px) scale(1); }
 }
 
 .hp-panel {
-  padding: 14px 16px;
-  border-radius: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
   background: #fff8f1;
 }
 
 .hp-label-row {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: #78414c;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
 }
 
 .hp-track {
-  height: 22px;
-  border: 4px solid white;
+  height: 18px;
+  border: 3px solid white;
   border-radius: 999px;
   background: #f1d5db;
-  box-shadow: inset 0 2px 6px rgba(107, 44, 59, 0.18);
+  box-shadow: inset 0 2px 4px rgba(107, 44, 59, 0.18);
   overflow: hidden;
 }
 
@@ -808,7 +871,7 @@ select:focus {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #ef476f, #ff7b6b);
-  box-shadow: inset 0 -4px 0 rgba(154, 27, 58, 0.13);
+  box-shadow: inset 0 -3px 0 rgba(154, 27, 58, 0.13);
   transition: width 0.38s ease;
 }
 
@@ -1477,12 +1540,6 @@ select:focus {
     grid-row: 2;
     width: 100%;
   }
-  .boss-stage {
-    min-height: 240px;
-  }
-  .battle-topline {
-    flex-wrap: wrap;
-  }
   .room-header .danger-outline-button {
     grid-column: 2;
     grid-row: 1;
@@ -1527,16 +1584,25 @@ select:focus {
   .student-stats-row strong {
     font-size: 18px;
   }
-  .battle-topline h3 {
-    font-size: 24px;
+  
+  .boss-strip {
+    gap: 12px;
   }
-  .boss-stage {
-    min-height: 200px;
-    height: 28vh;
+  .boss-strip-visual {
+    width: 100px;
+    min-height: 100px;
   }
-  #bossImage {
-    max-height: 90%;
+  .boss-strip-visual .boss-glow {
+    width: 80px;
+    height: 80px;
   }
+  .boss-strip-visual #bossImage {
+    max-height: 85px;
+  }
+  .boss-strip-name h3 {
+    font-size: 20px;
+  }
+  
   .hp-track {
     height: 18px;
   }
@@ -1572,13 +1638,15 @@ select:focus {
   .room-code-box > strong {
     font-size: 24px;
   }
-  .battle-topline h3 {
-    font-size: 20px;
+  
+  .boss-strip-visual {
+    width: 80px;
+    min-height: 80px;
   }
-  .boss-stage {
-    height: 25vh;
-    min-height: 170px;
+  .boss-strip-name h3 {
+    font-size: 18px;
   }
+  
   .damage-summary strong {
     font-size: 18px;
   }
